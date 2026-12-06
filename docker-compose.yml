@@ -1,0 +1,128 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: personal_ledger_postgres
+    environment:
+      POSTGRES_DB: personal_ledger
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger -d personal_ledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: personal_ledger_redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: personal_ledger_api
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ledger:ledger_dev_password@postgres:5432/personal_ledger
+      REDIS_URL: redis://redis:6379/0
+      SESSION_SECRET: ${SESSION_SECRET:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      ENABLE_GOOGLE_AUTH: ${ENABLE_GOOGLE_AUTH:-false}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
+      TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY:-4e6f74466f7250726f645f506572736f6e616c4c65646765725f333242797465}
+      TOKEN_CIPHER_BACKEND: ${TOKEN_CIPHER_BACKEND:-local}
+      AWS_KMS_KEY_ID: ${AWS_KMS_KEY_ID:-}
+      PLAID_MODE: ${PLAID_MODE:-mock}
+      PLAID_CLIENT_ID: ${PLAID_CLIENT_ID:-}
+      PLAID_SECRET: ${PLAID_SECRET:-}
+      PLAID_WEBHOOK_URL: ${PLAID_WEBHOOK_URL:-}
+      PLAID_REDIRECT_URI: ${PLAID_REDIRECT_URI:-http://localhost:3000/oauth-callback}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: personal_ledger_worker
+    command: ["arq", "app.workers.arq_worker.WorkerSettings"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ledger:ledger_dev_password@postgres:5432/personal_ledger
+      REDIS_URL: redis://redis:6379/0
+      SESSION_SECRET: ${SESSION_SECRET:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      ENABLE_GOOGLE_AUTH: ${ENABLE_GOOGLE_AUTH:-false}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
+      TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY:-4e6f74466f7250726f645f506572736f6e616c4c65646765725f333242797465}
+      TOKEN_CIPHER_BACKEND: ${TOKEN_CIPHER_BACKEND:-local}
+      AWS_KMS_KEY_ID: ${AWS_KMS_KEY_ID:-}
+      PLAID_MODE: ${PLAID_MODE:-mock}
+      PLAID_CLIENT_ID: ${PLAID_CLIENT_ID:-}
+      PLAID_SECRET: ${PLAID_SECRET:-}
+      PLAID_WEBHOOK_URL: ${PLAID_WEBHOOK_URL:-}
+      PLAID_REDIRECT_URI: ${PLAID_REDIRECT_URI:-http://localhost:3000/oauth-callback}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: personal_ledger_web
+    ports:
+      - "3000:3000"
+    environment:
+      INTERNAL_API_URL: http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  tunnel:
+    image: ngrok/ngrok:latest
+    container_name: personal_ledger_tunnel
+    profiles: ["tunnel"]
+    command: ["http", "--url=https://${NGROK_DOMAIN}", "http://web:3000"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  redis_data:
