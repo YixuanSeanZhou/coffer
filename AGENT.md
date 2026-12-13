@@ -38,7 +38,7 @@ Ask the user which setup track they want before creating keys:
 
 1. **Track A — Instant `$0` Local (CSV Import / Mock Sandbox):** Zero external accounts. Run Docker Compose, register a local account, and upload bank CSV statements at `/imports`.
 2. **Track B — Real Bank & Brokerage Sync (`$0` Plaid Limited Production):** Requires a free Plaid developer account (+ free ngrok static domain for OAuth banks like Chase, Citi, Fidelity, TD, Wealthfront).
-3. **Optional Add-on — Muse AI Companion (`$0` Google Gemini Free Tier):** Requires a free API key from [Google AI Studio](https://aistudio.google.com/apikey).
+3. **Optional Add-on — Coffer AI Companion (`$0` Google Gemini Free Tier):** Requires a free API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ---
 

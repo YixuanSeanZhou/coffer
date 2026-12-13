@@ -72,7 +72,7 @@ Never want to connect Plaid — or want to import accounts Plaid doesn't support
 ### 5. Transparent Cost Guide & Encrypted BYOK Setup (`/setup`)
 No hidden paywalls, no shared maintainer keys, and no surprises. Coffer ships with a built-in `/setup` onboarding page that explains upfront what is `$0` forever vs. what third-party services can charge, generates your exact Plaid OAuth Redirect & Webhook URLs, encrypts your keys per household in PostgreSQL, and tests your connections live.
 
-- **Optional Muse AI Financial Companion:** Ask natural-language questions grounded in your live ledger via Google Gemini function calling — with deterministic PII scrubbing before every external LLM call.
+- **Optional Coffer AI Financial Companion:** Ask natural-language questions grounded in your live ledger via Google Gemini function calling — with deterministic PII scrubbing before every external LLM call.
 
 ![Transparent Cost Breakdown & Self-Hosted Setup](docs/screenshots/setup-cost-guide.png)
 
@@ -111,7 +111,7 @@ Then open:
 | **Coffer + Postgres + Redis (Docker)** | `$0` forever on your Mac/Linux machine | Only if hosted on a paid cloud VPS (`$4–$6/mo`) | **Required** |
 | **CSV & 401(k) Holdings Importer** | `$0` forever · unlimited imports | Never | Optional (`$0` alternative to Plaid) |
 | **Plaid (Live Bank Sync)** | Mock (`$0`), Sandbox (`$0`), **Limited Production** (`$0`, ~200 live calls for personal use, 1–3 day dashboard approval) | **Full Production is PAID** (commercial monthly/per-Item billing — do not upgrade unless you intend to pay Plaid) | Optional |
-| **Google Gemini API (Muse AI)** | `$0` Free Tier via [Google AI Studio](https://aistudio.google.com/apikey) | Paid only if you attach Cloud billing for strict ZDR (~`$0.10–$0.50/mo`) | Optional |
+| **Google Gemini API (Coffer AI)** | `$0` Free Tier via [Google AI Studio](https://aistudio.google.com/apikey) | Paid only if you attach Cloud billing for strict ZDR (~`$0.10–$0.50/mo`) | Optional |
 | **ngrok / Cloudflare Tunnel** | `$0` (ngrok includes 1 permanent free static domain) | Paid only if upgrading ngrok tiers | Only for Plaid OAuth banks (Chase, Citi, Fidelity, TD, Wealthfront) |
 | **Google OAuth Sign-In** | `$0` (hidden by default behind `ENABLE_GOOGLE_AUTH=true`) | Never | Optional |
 

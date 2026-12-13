@@ -1,4 +1,4 @@
-"""Muse-style AI Financial Companion API routes (/api/v1/assistant)."""
+"""Coffer AI Financial Companion API routes (/api/v1/assistant)."""
 
 from __future__ import annotations
 

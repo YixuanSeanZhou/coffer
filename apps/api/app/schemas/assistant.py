@@ -1,4 +1,4 @@
-"""Pydantic v2 request and response schemas for the Muse-style AI Financial Companion."""
+"""Pydantic v2 request and response schemas for the Coffer AI Financial Companion."""
 
 from __future__ import annotations
 

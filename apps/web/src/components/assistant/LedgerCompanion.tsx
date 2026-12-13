@@ -433,7 +433,7 @@ function MarkdownMessage({ content }: { content: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Interactive Muse Action Card
+// Interactive Coffer AI Action Card
 // ---------------------------------------------------------------------------
 
 interface CompanionActionCardProps {
@@ -893,7 +893,7 @@ export function LedgerCompanion({ onDataRefresh }: LedgerCompanionProps) {
         />
       )}
 
-      {/* Muse-Style Slide-Over Drawer */}
+      {/* Coffer AI Slide-Over Drawer */}
       <aside
         aria-label="Ledger AI Companion"
         aria-hidden={!isOpen}
@@ -1187,7 +1187,7 @@ export function LedgerCompanion({ onDataRefresh }: LedgerCompanionProps) {
                       )}
                     </div>
 
-                    {/* Clickable Muse Action Cards */}
+                    {/* Clickable Coffer AI Action Cards */}
                     {msg.actions && msg.actions.length > 0 && (
                       <div className="space-y-2 pl-0.5">
                         {msg.actions.map((action, actionIdx) => (

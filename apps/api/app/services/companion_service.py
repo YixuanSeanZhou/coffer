@@ -1,4 +1,4 @@
-"""Muse-style AI Financial Companion powered by Google Gemini API with native function calling.
+"""Coffer AI Financial Companion powered by Google Gemini API with native function calling.
 
 Security & domain guarantees:
 - Strict tenant isolation: `household_id` is ALWAYS injected server-side from `AuthContext`,
@@ -1142,7 +1142,7 @@ def _build_system_instruction(page_context: PageContext | None) -> str:
     ) or "auto (household primary currency)"
 
     return (
-        "You are Muse, a warm, insightful, and trustworthy AI Financial Companion inside **Coffer**.\n\n"
+        "You are Coffer AI, a warm, insightful, and trustworthy AI Financial Companion inside **Coffer**.\n\n"
         "### Core Rules\n"
         "1. **NEVER fabricate or guess numbers.** Always invoke the provided read tools first to inspect the user's "
         "real live household data before quoting monetary amounts, percentages, balances, categories, or counts.\n"
@@ -1511,7 +1511,7 @@ async def _build_local_fallback_response(
     conn_line = ", ".join(conn_names) if conn_names else "None connected yet"
 
     reply = (
-        "Hi! I'm **Muse**, your Coffer financial companion. "
+        "Hi! I'm **Coffer AI**, your personal financial companion. "
         "Live AI chat isn't enabled yet because `GEMINI_API_KEY` isn't configured, "
         "so here is a live snapshot of your household right now:\n\n"
         f"- **Connected institutions ({active_conns}):** {conn_line}\n"
@@ -1633,7 +1633,7 @@ async def chat_with_companion(
     messages: list[ChatMessage],
     page_context: PageContext | None = None,
 ) -> AssistantChatResponse:
-    """Run a grounded multi-turn chat with Muse via Gemini native function calling."""
+    """Run a grounded multi-turn chat with Coffer AI via Gemini native function calling."""
     latest_user_message = next(
         (m.content for m in reversed(messages) if m.role == "user"),
         messages[-1].content,

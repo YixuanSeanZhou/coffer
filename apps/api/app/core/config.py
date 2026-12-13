@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     plaid_country_codes: list[str] = ["US", "CA"]
     plaid_transactions_days_requested: int = 730
 
-    # Optional Tier-2 LLM Categorizer & Muse Agent
+    # Optional Tier-2 LLM Categorizer & Coffer AI Companion
     llm_provider: Literal["none", "openai", "gemini"] = "none"
     llm_api_key: str = ""
     gemini_api_key: str = ""

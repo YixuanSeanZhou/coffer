@@ -75,7 +75,7 @@ const COST_ROWS: CostRow[] = [
     risk: "caution",
   },
   {
-    component: "Google Gemini API (Muse AI Companion)",
+    component: "Google Gemini API (Coffer AI Companion)",
     freeTier:
       "$0 Free Tier in Google AI Studio (generous daily quota on Flash-Lite; prompts may be used by Google to improve products — PII is scrubbed first)",
     whenItCosts:
@@ -1034,7 +1034,7 @@ function SetupContent({ authenticated }: { authenticated: boolean }) {
             <CardTitle className="flex items-center gap-2 text-base">
               <Sparkles className="h-4 w-4 text-violet-400" />
               <span>
-                Step 3 (Optional): Google Gemini API Key for Muse AI Companion
+                Step 3 (Optional): Google Gemini API Key for Coffer AI Companion
               </span>
             </CardTitle>
             {authenticated && config && (

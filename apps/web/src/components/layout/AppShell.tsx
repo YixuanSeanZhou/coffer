@@ -499,7 +499,7 @@ function AppShellContent({ children, onDataRefresh }: AppShellProps) {
         </div>
       </main>
 
-      {/* Global Muse-Style AI Financial Companion */}
+      {/* Global Coffer AI Financial Companion */}
       <LedgerCompanion onDataRefresh={handleGlobalSyncComplete} />
     </div>
   );
